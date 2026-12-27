@@ -18,7 +18,7 @@ export const noEmptyStringAltRule = {
     );
 
     const ImageRegex = new RegExp(/<img(.*?)>/, "gid");
-    const htmlEmptyAltRegex = new RegExp(/alt=['"]['"]/, "gid");
+    const htmlEmptyAltRegex = new RegExp(/alt=(['"])\1/, "gid");
     for (const token of htmlTagsWithImages) {
       const lineRange = token.map;
       const lineNumber = token.lineNumber;

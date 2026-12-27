@@ -3,6 +3,15 @@ import { runTest } from "./utils/run-test";
 
 describe("GH003: No Empty Alt Text", () => {
   describe("successes", () => {
+    test("alt text can start with the other quote character", async () => {
+      const strings = [
+        `<img alt="'This blob took too long to generate.' error" src="error.png" />`,
+        `See <img src='dialog.png' alt='"Save" dialog'> for details.`,
+      ];
+
+      expect(await runTest(strings, noEmptyStringAltRule)).toHaveLength(0);
+    });
+
     test("html image", async () => {
       const strings = [
         '<img alt="A helpful description" src="https://user-images.githubusercontent.com/abcdef.png">',
